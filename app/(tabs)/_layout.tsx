@@ -1,35 +1,47 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Colors } from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
+import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
+import React from "react";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const TabIcons = {
+  icon: require("@/assets/icons/icon_fill.png"),
+};
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function TabsLayout() {
+  const colorScheme = useColorScheme() ?? "light";
+  const activeColor = Colors[colorScheme].tint;
+  const inactiveColor = colorScheme === "light" ? "#8E8E93" : "#98989D";
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    <NativeTabs
+      backgroundColor={null}
+      iconColor={{ default: inactiveColor, selected: activeColor }}
+    >
+      <NativeTabs.Trigger name="index">
+        <Label>Route1</Label>
+        <Icon src={TabIcons.icon} />
+        {/* <Icon sf='house' /> */}
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="tab2">
+        <Label>Route2</Label>
+        <Icon src={TabIcons.icon} />
+        {/* <Icon sf='house' /> */}
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="tab3">
+        <Label>Route3</Label>
+        <Icon src={TabIcons.icon} />
+        {/* <Icon sf='house' /> */}
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="tab4">
+        <Label>Route4</Label>
+        <Icon src={TabIcons.icon} />
+        {/* <Icon sf='house' /> */}
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="tab5">
+        <Label>Route5</Label>
+        <Icon src={TabIcons.icon} />
+        {/* <Icon sf='house' /> */}
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
